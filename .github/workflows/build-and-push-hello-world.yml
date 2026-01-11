@@ -1,0 +1,15 @@
+name: Build and Push (hello-world)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  workflow:
+    uses: ./.github/workflows/build-and-push.yml
+    with:
+      image-name: hello-world
+      dockerfile: build/Dockerfile.hello-world
+
